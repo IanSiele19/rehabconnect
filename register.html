@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RehabConnect</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>RehabConnect</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="locator.html">Locator</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html" class="active btn-register">Register</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Join RehabConnect</h2>
+                    <p>Start your recovery journey today</p>
+                </div>
+
+                <form class="auth-form" id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="First name" required>
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Last name" required>
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" name="email" placeholder="Enter your email" required>
+                        <span class="error-message" id="regEmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+254 (0) 7XX XXX XXX" required>
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="regPassword" name="password" placeholder="Create a strong password" required>
+                            <button type="button" class="toggle-password" onclick="toggleRegPassword()">👁️</button>
+                        </div>
+                        <small>Password must be at least 8 characters long</small>
+                        <span class="error-message" id="regPasswordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="toggle-password" onclick="toggleConfirmPassword()">👁️</button>
+                        </div>
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userType">I am a...</label>
+                        <select id="userType" name="userType" required>
+                            <option value="">Select user type</option>
+                            <option value="individual">Individual Seeking Treatment</option>
+                            <option value="family">Family Member</option>
+                            <option value="professional">Healthcare Professional</option>
+                            <option value="employer">Employer</option>
+                        </select>
+                        <span class="error-message" id="userTypeError"></span>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <label>
+                            <input type="checkbox" name="terms" required>
+                            I agree to the <a href="#" class="link-primary">Terms of Service</a> and <a href="#" class="link-primary">Privacy Policy</a>
+                        </label>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+
+                    <div class="success-message" id="regSuccessMessage" style="display:none;">
+                        ✓ Account created successfully! Redirecting...
+                    </div>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn google-btn">
+                        <span>🔵</span> Sign up with Google
+                    </button>
+                    <button class="social-btn facebook-btn">
+                        <span>📘</span> Sign up with Facebook
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html" class="link-primary">Sign in here</a></p>
+                </div>
+            </div>
+
+            <div class="auth-info">
+                <div class="info-card">
+                    <h3>🛡️ Secure Registration</h3>
+                    <p>Your data is protected with industry-leading encryption. We take your privacy seriously.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Personalized Experience</h3>
+                    <p>Tell us about yourself so we can provide personalized recommendations and support.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🚀 Get Started Immediately</h3>
+                    <p>After registration, access our directory, counseling services, and job board right away.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>RehabConnect</h4>
+                    <p>A digital bridge for recovery and re-integration in Kenya</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: rehabconnect254@gmail.com</p>
+                    <p>Phone: +254 (0) 123 456 789</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RehabConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

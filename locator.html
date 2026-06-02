@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Rehab Centers Near You</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>RehabConnect</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="why.html">Why</a></li>
+                    <li><a href="solution.html">Solutions</a></li>
+                    <li><a href="locator.html" class="active">Locator</a></li>
+                    <li><a href="login.html" class="btn-login">Login</a></li>
+                    <li><a href="register.html" class="btn-register">Register</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container locator-page">
+        <section class="locator-hero">
+            <h1>Find Rehab Centers Near You</h1>
+            <p>Search trusted support facilities and get direct contact details for nearby rehab centers.</p>
+        </section>
+
+        <section class="locator-container">
+            <div class="search-box">
+                <input class="search-input" type="text" id="location" placeholder="e.g. Nairobi">
+                <button class="btn btn-primary" onclick="searchCenters()">Search</button>
+            </div>
+
+            <div id="results" class="locator-results"></div>
+        </section>
+    </main>
+
+    <script>
+        const rehabCenters = {
+            "Nairobi":[
+                {name:"Serenity Rehabilitation Centre",phone:"+254 700 111 111"},
+                {name:"Asumbi Treatment Centre",phone:"+254 700 222 222"}
+            ],
+            "Mombasa":[
+                {name:"Coast Recovery Centre",phone:"+254 700 333 333"}
+            ],
+            "Kisumu":[
+                {name:"Lakeview Rehab Centre",phone:"+254 700 444 444"}
+            ]
+        };
+
+        function searchCenters(){
+            const location = document.getElementById('location').value.trim();
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+
+            if(rehabCenters[location]){
+                rehabCenters[location].forEach(c => {
+                    results.innerHTML += `<div class="center-card">
+                        <h3>${c.name}</h3>
+                        <p><strong>Contact:</strong> ${c.phone}</p>
+                    </div>`;
+                });
+            } else {
+                results.innerHTML = '<p class="no-results">No centers found for that location.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
